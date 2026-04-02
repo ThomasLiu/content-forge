@@ -1,0 +1,336 @@
+{
+  "version": "1.0.0",
+  "features": [
+    {
+      "id": "F001",
+      "name": "配置管理系统",
+      "priority": "p0",
+      "phase": "phase1",
+      "description": "支持 YAML/JSON 配置文件，包含 LLM、源、发布等配置项",
+      "acceptance": [
+        "能加载配置文件",
+        "能读取 LLM 配置",
+        "能读取数据源配置",
+        "配置缺失时有默认值"
+      ]
+    },
+    {
+      "id": "F002",
+      "name": "SQLite 数据库初始化",
+      "priority": "p0",
+      "phase": "phase1",
+      "description": "创建 Topic、Article、ResearchReport 表",
+      "acceptance": [
+        "数据库文件创建成功",
+        "表结构正确",
+        "能执行 CRUD 操作"
+      ]
+    },
+    {
+      "id": "F003",
+      "name": "Hacker News 采集器",
+      "priority": "p1",
+      "phase": "phase1",
+      "description": "通过 Firebase API 并发拉取 Top N 帖子",
+      "acceptance": [
+        "能获取 HN Top 故事",
+        "支持并发请求",
+        "结果格式统一"
+      ]
+    },
+    {
+      "id": "F004",
+      "name": "GitHub Trending 采集器",
+      "priority": "p1",
+      "phase": "phase1",
+      "description": "爬取 GitHub 趋势页面，支持按语言筛选",
+      "acceptance": [
+        "能获取 Trending 仓库",
+        "支持语言筛选",
+        "结果格式统一"
+      ]
+    },
+    {
+      "id": "F005",
+      "name": "RSS 订阅源采集器",
+      "priority": "p1",
+      "phase": "phase1",
+      "description": "解析任意 RSS Feed",
+      "acceptance": [
+        "能解析标准 RSS",
+        "能解析 Atom",
+        "结果格式统一"
+      ]
+    },
+    {
+      "id": "F006",
+      "name": "三源并行采集",
+      "priority": "p1",
+      "phase": "phase1",
+      "description": "使用 Promise.allSettled 并发执行三个数据源",
+      "acceptance": [
+        "三源并行执行",
+        "单源失败不影响其他",
+        "结果汇聚"
+      ]
+    },
+    {
+      "id": "F007",
+      "name": "LLM 评分筛选",
+      "priority": "p1",
+      "phase": "phase2",
+      "description": "对条目进行 0-10 评分，评估维度：时效性、实用性、深度、受众匹配度",
+      "acceptance": [
+        "能调用 LLM 批量评分",
+        "评分格式正确",
+        "评分 >= 6.0 进入主题池"
+      ]
+    },
+    {
+      "id": "F008",
+      "name": "智能选题决策",
+      "priority": "p1",
+      "phase": "phase2",
+      "description": "从主题池选出最佳主题，综合考虑时效性、实用性、深度、受众匹配、差异化",
+      "acceptance": [
+        "能从主题池选题",
+        "输出最优主题",
+        "附带核心洞见"
+      ]
+    },
+    {
+      "id": "F009",
+      "name": "搜索关键词生成",
+      "priority": "p2",
+      "phase": "phase2",
+      "description": "LLM 生成 3-5 个精准搜索关键词",
+      "acceptance": [
+        "能生成关键词",
+        "关键词数量正确",
+        "英文为主"
+      ]
+    },
+    {
+      "id": "F010",
+      "name": "多源搜索抓取",
+      "priority": "p2",
+      "phase": "phase2",
+      "description": "DuckDuckGo 搜索 + 页面内容抓取",
+      "acceptance": [
+        "能搜索关键词",
+        "能抓取页面内容",
+        "智能提取正文"
+      ]
+    },
+    {
+      "id": "F011",
+      "name": "结构化调研报告",
+      "priority": "p2",
+      "phase": "phase2",
+      "description": "整理成包含项目简介、特性、安装命令、代码示例的报告",
+      "acceptance": [
+        "报告结构完整",
+        "包含必要章节",
+        "缺失部分标注"
+      ]
+    },
+    {
+      "id": "F012",
+      "name": "降级容错机制",
+      "priority": "p2",
+      "phase": "phase2",
+      "description": "DuckDuckGo 失败时降级到 Wikipedia API",
+      "acceptance": [
+        "搜索失败时降级",
+        "降级到 Wikipedia",
+        "不影响主流程"
+      ]
+    },
+    {
+      "id": "F013",
+      "name": "DeerFlow 风格写作",
+      "priority": "p1",
+      "phase": "phase3",
+      "description": "基于调研报告生成文章，真人真事优先原则",
+      "acceptance": [
+        "基于调研报告写作",
+        "不编造信息",
+        "字数 1500-2500"
+      ]
+    },
+    {
+      "id": "F014",
+      "name": "事实校验",
+      "priority": "p2",
+      "phase": "phase3",
+      "description": "验证文章内容准确性",
+      "acceptance": [
+        "能检测疑似错误",
+        "标记不确定内容",
+        "提供修正建议"
+      ]
+    },
+    {
+      "id": "F015",
+      "name": "标题摘要提取",
+      "priority": "p2",
+      "phase": "phase3",
+      "description": "LLM 从文章提取标题和摘要",
+      "acceptance": [
+        "能提取标题",
+        "能提取摘要",
+        "摘要长度合适"
+      ]
+    },
+    {
+      "id": "F016",
+      "name": "微信 HTML 转换",
+      "priority": "p1",
+      "phase": "phase3",
+      "description": "将 Markdown 转换为微信兼容 HTML",
+      "acceptance": [
+        "Markdown 转 HTML",
+        "格式兼容微信",
+        "保留代码高亮"
+      ]
+    },
+    {
+      "id": "F017",
+      "name": "封面图生成",
+      "priority": "p3",
+      "phase": "phase3",
+      "description": "AI 生成封面图（默认占位图）",
+      "acceptance": [
+        "生成占位图",
+        "可扩展 DALL-E",
+        "输出路径正确"
+      ]
+    },
+    {
+      "id": "F018",
+      "name": "草稿输出",
+      "priority": "p0",
+      "phase": "phase3",
+      "description": "输出完整草稿到本地，包含 HTML + Markdown",
+      "acceptance": [
+        "生成 HTML 文件",
+        "生成 Markdown 文件",
+        "包含所有必要内容"
+      ]
+    },
+    {
+      "id": "F019",
+      "name": "LLM Provider 抽象",
+      "priority": "p0",
+      "phase": "phase1",
+      "description": "抽象 LLM 接口，支持 Claude、OpenAI、MiniMax",
+      "acceptance": [
+        "接口定义清晰",
+        "Claude 实现可用",
+        "可切换 Provider"
+      ]
+    },
+    {
+      "id": "F020",
+      "name": "CLI 命令行工具",
+      "priority": "p0",
+      "phase": "phase1",
+      "description": "content-forge run 命令运行完整流水线",
+      "acceptance": [
+        "run 命令可用",
+        "显示进度",
+        "错误处理完善"
+      ]
+    },
+    {
+      "id": "F021",
+      "name": "Next.js Web 界面",
+      "priority": "p2",
+      "phase": "phase3",
+      "description": "展示流水线状态、历史文章列表",
+      "acceptance": [
+        "显示流水线状态",
+        "显示历史文章",
+        "可查看详情"
+      ]
+    },
+    {
+      "id": "F022",
+      "name": "流水线编排引擎",
+      "priority": "p0",
+      "phase": "phase1",
+      "description": "核心编排逻辑，支持跳过中间步骤",
+      "acceptance": [
+        "步骤串联执行",
+        "支持跳过选项",
+        "失败不阻塞后续"
+      ]
+    },
+    {
+      "id": "F023",
+      "name": "日志与进度",
+      "priority": "p1",
+      "phase": "phase1",
+      "description": "实时显示流水线执行进度",
+      "acceptance": [
+        "显示当前步骤",
+        "显示执行结果",
+        "彩色输出"
+      ]
+    },
+    {
+      "id": "F024",
+      "name": "错误处理与重试",
+      "priority": "p1",
+      "phase": "phase2",
+      "description": "API 调用失败时自动重试",
+      "acceptance": [
+        "失败重试机制",
+        "重试次数限制",
+        "记录错误日志"
+      ]
+    },
+    {
+      "id": "F025",
+      "name": "测试覆盖率",
+      "priority": "p1",
+      "phase": "phase2",
+      "description": "核心业务逻辑测试覆盖率 >= 80%",
+      "acceptance": [
+        "单元测试完整",
+        "覆盖率 >= 80%",
+        "E2E 测试可用"
+      ]
+    },
+    {
+      "id": "F026",
+      "name": "文档完善",
+      "priority": "p2",
+      "phase": "phase3",
+      "description": "README、架构图、使用示例",
+      "acceptance": [
+        "README 完整",
+        "架构图清晰",
+        "使用示例丰富"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "name": "phase1",
+      "features": ["F001", "F002", "F003", "F004", "F005", "F006", "F019", "F020", "F022", "F023"],
+      "description": "基础架构 + 数据采集"
+    },
+    {
+      "name": "phase2",
+      "features": ["F007", "F008", "F009", "F010", "F011", "F012", "F024", "F025"],
+      "description": "智能选题 + 深度调研"
+    },
+    {
+      "name": "phase3",
+      "features": ["F013", "F014", "F015", "F016", "F017", "F018", "F021", "F026"],
+      "description": "AI 写作 + 排版发布"
+    }
+  ],
+  "totalFeatures": 26
+}

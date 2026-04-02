@@ -1,0 +1,108 @@
+# Content Forge 项目进度
+
+## 项目信息
+- **仓库**: https://github.com/ThomasLiu/content-forge
+- **创建时间**: 2026-04-02
+- **技术栈**: pnpm + Next.js + Vitest + TailwindCSS + Playwright + ESLint + Prettier + SQLite
+- **架构**: SDD + DDD + TDD
+
+---
+
+## 本会话完成内容
+
+### 1. 项目初始化
+- [x] 创建 GitHub 仓库
+- [x] 初始化 pnpm 项目
+- [x] 安装依赖 (next, react, better-sqlite3, vitest, playwright, eslint, prettier, tailwindcss)
+- [x] 创建目录结构 (DDD 分层)
+- [x] 创建配置文件 (tsconfig.json, vitest.config.ts, eslint.config.js, prettier.config.js, tailwind.config.js)
+
+### 2. 需求澄清 (已完成 5 轮)
+- [x] 微信发布 - 仅生成 HTML
+- [x] LLM Provider - 抽象接口 + 默认 Claude
+- [x] 数据持久化 - SQLite
+- [x] 部署形态 - CLI + Web
+- [x] 封面图 - 占位图可扩展
+
+### 3. SPEC.md 创建
+- [x] 项目概述
+- [x] 核心功能需求
+- [x] 技术架构
+- [x] 数据模型
+- [x] CLI 接口
+- [x] 测试策略
+
+### 4. feature_list.json 创建
+- [x] 26 个功能点
+- [x] 优先级定义
+- [x] 阶段划分 (phase1/phase2/phase3)
+
+---
+
+## 发现的问题与修复说明
+
+### 问题 1：pnpm init 需要交互
+**问题**: `pnpm init -y` 报错 unknown option
+**修复**: 使用 `pnpm init` 然后手动编辑 package.json
+
+---
+
+## 建议下一会话优先处理的内容
+
+1. **实现 F001 + F002** - 配置管理 + SQLite 初始化
+2. **实现 F019** - LLM Provider 抽象
+3. **实现 F022** - 流水线编排引擎
+4. **实现 F020** - CLI 工具基础
+
+---
+
+## 当前进度摘要
+
+**[共 26 条，已完成 0 条]**
+
+| 阶段 | 功能数 | 完成 |
+|------|--------|------|
+| phase1 (基础架构) | 10 | 0 |
+| phase2 (选题调研) | 8 | 0 |
+| phase3 (写作发布) | 8 | 0 |
+
+---
+
+## 下一步执行计划
+
+### Session 2: 核心基础设施
+1. 实现 F001 (配置管理)
+2. 实现 F002 (SQLite 初始化)
+3. 实现 F019 (LLM Provider)
+4. 实现 F022 (流水线编排)
+
+### Session 3: 数据采集
+5. 实现 F003 (HN 采集)
+6. 实现 F004 (GitHub Trending)
+7. 实现 F005 (RSS 采集)
+8. 实现 F006 (三源并行)
+
+### Session 4: 智能选题
+9. 实现 F007 (LLM 评分)
+10. 实现 F008 (选题决策)
+11. 实现 F023 (日志进度)
+
+### Session 5: 深度调研
+12. 实现 F009 (搜索关键词)
+13. 实现 F010 (多源搜索)
+14. 实现 F011 (调研报告)
+15. 实现 F012 (降级容错)
+
+### Session 6-7: AI 写作
+16. 实现 F013 (DeerFlow 写作)
+17. 实现 F014 (事实校验)
+18. 实现 F015 (标题摘要)
+19. 实现 F016 (微信 HTML)
+20. 实现 F017 (封面图)
+21. 实现 F018 (草稿输出)
+
+### Session 8: Web 界面 + 测试
+22. 实现 F021 (Next.js Web)
+23. 实现 F024 (错误处理)
+24. 实现 F025 (测试覆盖)
+25. 实现 F026 (文档完善)
