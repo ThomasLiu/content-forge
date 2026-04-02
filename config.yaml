@@ -1,0 +1,30 @@
+# Content Forge 配置文件示例
+# 复制此文件为 config.yaml 并填入你的配置
+
+llm:
+  provider: anthropic  # anthropic | openai | minimax
+  apiKey: your-api-key-here
+  model: claude-3-5-sonnet-20241022
+
+sources:
+  hackernews:
+    enabled: true
+    topN: 10
+  github:
+    enabled: true
+    languages:
+      - python
+      - typescript
+      - go
+      - rust
+  rss:
+    enabled: true
+    feeds:
+      - https://36kr.com/feed
+      - https://www.infoq.com/feed/
+
+database:
+  path: ./data/content-forge.db
+
+output:
+  dir: ./output

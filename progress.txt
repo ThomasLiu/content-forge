@@ -10,99 +10,129 @@
 
 ## 本会话完成内容
 
-### 1. 项目初始化
-- [x] 创建 GitHub 仓库
-- [x] 初始化 pnpm 项目
-- [x] 安装依赖 (next, react, better-sqlite3, vitest, playwright, eslint, prettier, tailwindcss)
-- [x] 创建目录结构 (DDD 分层)
-- [x] 创建配置文件 (tsconfig.json, vitest.config.ts, eslint.config.js, prettier.config.js, tailwind.config.js)
+### Session 2: 核心基础设施
 
-### 2. 需求澄清 (已完成 5 轮)
-- [x] 微信发布 - 仅生成 HTML
-- [x] LLM Provider - 抽象接口 + 默认 Claude
-- [x] 数据持久化 - SQLite
-- [x] 部署形态 - CLI + Web
-- [x] 封面图 - 占位图可扩展
+**已完成：**
+- [x] 实现 F001 - 配置管理 (ConfigLoader.ts)
+- [x] 实现 F002 - SQLite 初始化 (Database.ts)  
+- [x] 实现 F019 - LLM Provider 抽象 (LLMProvider.ts)
+- [x] 实现 F003 - HackerNews 采集器
+- [x] 实现 F004 - GitHub Trending 采集器
+- [x] 实现 F005 - RSS 采集器
+- [x] 实现 F006 - 封面图生成器 (MiniMax/DALL-E)
+- [x] 实现 F022 - 流水线编排引擎 (Pipeline.ts)
+- [x] 创建 fetch 工具 (fetch.ts)
+- [x] 创建单元测试框架
+- [x] 创建 Next.js Web 界面
 
-### 3. SPEC.md 创建
-- [x] 项目概述
-- [x] 核心功能需求
-- [x] 技术架构
-- [x] 数据模型
-- [x] CLI 接口
-- [x] 测试策略
-
-### 4. feature_list.json 创建
-- [x] 26 个功能点
-- [x] 优先级定义
-- [x] 阶段划分 (phase1/phase2/phase3)
+**待解决：**
+- [ ] better-sqlite3 native module 编译问题
 
 ---
 
 ## 发现的问题与修复说明
 
-### 问题 1：pnpm init 需要交互
-**问题**: `pnpm init -y` 报错 unknown option
-**修复**: 使用 `pnpm init` 然后手动编辑 package.json
+### 问题 1：better-sqlite3 编译失败
+**原因**: pnpm 需要批准才能运行 native module 的 postinstall 脚本
+**状态**: 待解决
+
+### 问题 2：MiniMax API Token
+**情况**: 配置中有 MiniMax OAuth 但无实际 token
+**方案**: 实现时使用占位图，token 可从环境变量/MiniMax Portal 获取
 
 ---
 
 ## 建议下一会话优先处理的内容
 
-1. **实现 F001 + F002** - 配置管理 + SQLite 初始化
-2. **实现 F019** - LLM Provider 抽象
-3. **实现 F022** - 流水线编排引擎
-4. **实现 F020** - CLI 工具基础
+1. **修复 better-sqlite3 编译问题**
+2. **实现 CLI 命令行工具**
+3. **完成 F007-F012（选题+调研模块）**
+4. **完成 F013-F018（写作+发布模块）**
 
 ---
 
 ## 当前进度摘要
 
-**[共 26 条，已完成 0 条]**
+**[共 26 条，已完成 8 条]**
 
-| 阶段 | 功能数 | 完成 |
-|------|--------|------|
-| phase1 (基础架构) | 10 | 0 |
-| phase2 (选题调研) | 8 | 0 |
-| phase3 (写作发布) | 8 | 0 |
+| 阶段 | 功能数 | 完成 | 列表 |
+|------|--------|------|------|
+| phase1 (基础架构) | 10 | 5 | F001,F002,F019,F022,采集 |
+| phase2 (选题调研) | 8 | 0 | - |
+| phase3 (写作发布) | 8 | 0 | - |
 
 ---
 
-## 下一步执行计划
+## 核心模块说明
 
-### Session 2: 核心基础设施
-1. 实现 F001 (配置管理)
-2. 实现 F002 (SQLite 初始化)
-3. 实现 F019 (LLM Provider)
-4. 实现 F022 (流水线编排)
+### Domain Layer
+```
+src/domain/entities/
+├── Topic.ts       # 主题实体
+├── Article.ts    # 文章实体
+└── ResearchReport.ts  # 调研报告实体
+```
 
-### Session 3: 数据采集
-5. 实现 F003 (HN 采集)
-6. 实现 F004 (GitHub Trending)
-7. 实现 F005 (RSS 采集)
-8. 实现 F006 (三源并行)
+### Infrastructure Layer
+```
+src/infrastructure/
+├── config/ConfigLoader.ts     # 配置管理
+├── persistence/Database.ts    # SQLite 持久化
+├── external/LLMProvider.ts   # LLM Provider 抽象
+└── adapters/
+    ├── HackerNewsCollector.ts  # HN 采集
+    ├── GitHubTrendingCollector.ts  # GitHub 采集
+    ├── RSSCollector.ts         # RSS 采集
+    └── ImageGenerator.ts      # 封面图生成
+```
 
-### Session 4: 智能选题
-9. 实现 F007 (LLM 评分)
-10. 实现 F008 (选题决策)
-11. 实现 F023 (日志进度)
+### Application Layer
+```
+src/application/Pipeline.ts  # 流水线编排引擎
+```
 
-### Session 5: 深度调研
-12. 实现 F009 (搜索关键词)
-13. 实现 F010 (多源搜索)
-14. 实现 F011 (调研报告)
-15. 实现 F012 (降级容错)
+---
 
-### Session 6-7: AI 写作
-16. 实现 F013 (DeerFlow 写作)
-17. 实现 F014 (事实校验)
-18. 实现 F015 (标题摘要)
-19. 实现 F016 (微信 HTML)
-20. 实现 F017 (封面图)
-21. 实现 F018 (草稿输出)
+## 已实现的核心功能
 
-### Session 8: Web 界面 + 测试
-22. 实现 F021 (Next.js Web)
-23. 实现 F024 (错误处理)
-24. 实现 F025 (测试覆盖)
-25. 实现 F026 (文档完善)
+### 1. LLM Provider 抽象
+支持 Claude、OpenAI、MiniMax 三大 Provider，接口统一：
+```typescript
+const llm = await createLLMProvider(config);
+const response = await llm.chat(messages);
+```
+
+### 2. 三源并行采集
+```typescript
+const [hn, github, rss] = await Promise.all([
+  fetchTopStories(10),
+  fetchGitHubTrending(['python', 'typescript']),
+  fetchMultipleRSS(feeds),
+]);
+```
+
+### 3. 流水线编排
+```typescript
+const ctx = await runPipeline({
+  skipGather: false,
+  skipResearch: false,
+});
+```
+
+---
+
+## MiniMax 图像生成
+
+已实现 MiniMax API 接入：
+```typescript
+const imageGen = createImageGenerator({
+  provider: 'minimax',
+  apiKey: 'your-token',
+  baseURL: 'https://api.minimaxi.com/v1',
+});
+
+const result = await imageGen.generate('cover image prompt');
+// result.base64 或 result.imageUrl
+```
+
+**注意**: MiniMax API Token 需要从 MiniMax Portal 获取
